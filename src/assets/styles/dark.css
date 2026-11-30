@@ -1,0 +1,30 @@
+html.dark {
+  color-scheme: dark;
+  --color-primary: #4c7dff;
+  --color-background: #1c1f26;
+  --color-surface: #262a33;
+  --color-sidebar: #14171e;
+  --color-text-primary: #e7eaf0;
+  --color-text-secondary: #a7b0c0;
+  --color-border: #353a46;
+  --color-hover: #2e3340;
+  --color-active: rgba(76, 125, 255, 0.16);
+  --color-card: #262a33;
+  --color-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --color-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --color-header: rgba(28, 31, 38, 0.92);
+  --color-metric: #22262f;
+  --color-track: #3a4050;
+  --color-chart-primary: #4c7dff;
+  --color-chart-secondary: #7f8da3;
+  --color-brand-mark: #4c7dff;
+  --color-on-brand: #ffffff;
+  --color-on-sidebar: #f2f4f8;
+  --color-sidebar-text: #c5cedd;
+  --color-sidebar-muted: #8b97ab;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --color-sidebar-active: rgba(76, 125, 255, 0.24);
+  --color-overlay: rgba(0, 0, 0, 0.55);
+  --color-control-border-hover: #4a5160;
+  --el-color-primary: var(--color-primary);
+}

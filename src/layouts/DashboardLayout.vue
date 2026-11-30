@@ -94,7 +94,7 @@ onUnmounted(() => {
   --dashboard-header-height: 64px;
   display: flex;
   min-height: 100vh;
-  background: var(--color-bg);
+  background: var(--color-background);
 }
 
 .sidebar {
@@ -104,7 +104,7 @@ onUnmounted(() => {
   width: 240px;
   height: 100vh;
   overflow: hidden;
-  background: #10243f;
+  background: var(--color-sidebar);
   transition: width 0.2s ease;
 }
 
@@ -156,7 +156,7 @@ onUnmounted(() => {
     display: block;
     inset: var(--dashboard-header-height) 0 0;
     border: 0;
-    background: rgba(16, 36, 63, 0.4);
+    background: var(--color-overlay);
     cursor: pointer;
   }
 

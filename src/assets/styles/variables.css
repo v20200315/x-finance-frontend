@@ -1,10 +1,7 @@
 :root {
-  --color-primary: #1b4dff;
-  --color-bg: #f5f7fa;
-  --color-text: #1c2434;
-  --color-border: #e6e8ee;
-
   --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 
+  --color-bg: var(--color-background);
+  --color-text: var(--color-text-primary);
   --el-color-primary: var(--color-primary);
 }

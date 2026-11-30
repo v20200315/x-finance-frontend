@@ -85,6 +85,12 @@ const enUS = {
     primaryNav: 'Primary',
     mobileNav: 'Mobile',
   },
+  theme: {
+    light: 'Light Mode',
+    dark: 'Dark Mode',
+    switchToLight: 'Switch to Light Mode',
+    switchToDark: 'Switch to Dark Mode',
+  },
   dashboard: {
     welcome: 'Welcome to X Finance',
     description: 'Your financial management workspace.',

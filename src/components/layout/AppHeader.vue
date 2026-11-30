@@ -9,6 +9,7 @@ import {
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import LanguageSwitcher from '../common/LanguageSwitcher.vue'
+import ThemeSwitcher from '../common/ThemeSwitcher.vue'
 import { ACCOUNTING_PERIODS, monthValueToDate } from '../../locales'
 
 defineProps<{
@@ -67,6 +68,7 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
     </div>
 
     <div class="header-end">
+      <ThemeSwitcher />
       <LanguageSwitcher />
 
       <el-select
@@ -128,7 +130,7 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
   height: 64px;
   padding: 0 20px;
   border-bottom: 1px solid var(--color-border);
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .header-start,
@@ -151,7 +153,7 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
 .title {
   margin: 0;
   overflow: hidden;
-  color: #10243f;
+  color: var(--color-text-primary);
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -168,14 +170,14 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
-  color: #10243f;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
 .icon-button:hover {
-  border-color: #c9d2e0;
-  background: #f7f8fb;
+  border-color: var(--color-control-border-hover);
+  background: var(--color-hover);
 }
 
 .period-select {
@@ -193,12 +195,12 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #10243f;
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
 .user-trigger:hover {
-  background: #f4f6f9;
+  background: var(--color-hover);
 }
 
 .user-label {
@@ -207,7 +209,7 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
 }
 
 .user-caret {
-  color: #6b7c90;
+  color: var(--color-text-secondary);
 }
 
 @media (max-width: 768px) {

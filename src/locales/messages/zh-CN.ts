@@ -78,6 +78,12 @@ const zhCN = {
     primaryNav: '主导航',
     mobileNav: '移动端导航',
   },
+  theme: {
+    light: '浅色模式',
+    dark: '深色模式',
+    switchToLight: '切换到浅色模式',
+    switchToDark: '切换到深色模式',
+  },
   dashboard: {
     welcome: '欢迎使用 X Finance',
     description: '你的财务管理工作区。',

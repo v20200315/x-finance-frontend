@@ -1,4 +1,6 @@
 @import './variables.css';
+@import './light.css';
+@import './dark.css';
 
 *,
 *::before,
@@ -16,8 +18,8 @@ body {
   font-family: var(--font-family);
   font-size: 14px;
   line-height: 1.5;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -31,5 +33,13 @@ h2,
 h3 {
   margin: 0;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-text-primary);
+}
+
+.el-menu--popup {
+  --el-menu-bg-color: var(--color-sidebar);
+  --el-menu-text-color: var(--color-sidebar-text);
+  --el-menu-hover-text-color: var(--color-on-sidebar);
+  --el-menu-active-color: var(--color-on-sidebar);
+  --el-menu-hover-bg-color: var(--color-sidebar-hover);
 }

@@ -27,24 +27,24 @@ const periodLabel = computed(() =>
   padding: 28px 32px;
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-card);
 }
 
 .welcome h1 {
-  color: #10243f;
+  color: var(--color-text-primary);
   font-size: 28px;
   letter-spacing: -0.03em;
 }
 
 .welcome p {
   margin: 10px 0 0;
-  color: #5c6b80;
+  color: var(--color-text-secondary);
   font-size: 15px;
   line-height: 1.6;
 }
 
 .period {
-  color: #10243f;
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 

@@ -64,9 +64,6 @@ function onSelect(index: string) {
       :collapse="collapsed"
       :collapse-transition="false"
       :default-active="activeMenu"
-      background-color="#10243f"
-      text-color="#c5d0de"
-      active-text-color="#ffffff"
       @select="onSelect"
     >
       <el-menu-item index="/dashboard">
@@ -125,7 +122,7 @@ function onSelect(index: string) {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #10243f;
+  background: var(--color-sidebar);
 }
 
 .brand {
@@ -134,7 +131,7 @@ function onSelect(index: string) {
   gap: 12px;
   min-height: 64px;
   padding: 0 16px;
-  color: #fff;
+  color: var(--color-on-sidebar);
   text-decoration: none;
 }
 
@@ -145,7 +142,8 @@ function onSelect(index: string) {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #1b4dff;
+  background: var(--color-primary);
+  color: var(--color-on-brand);
   font-size: 15px;
   font-weight: 700;
 }
@@ -165,7 +163,7 @@ function onSelect(index: string) {
 
 .brand-subtitle {
   margin-top: 2px;
-  color: #93a4ba;
+  color: var(--color-sidebar-muted);
   font-size: 12px;
   line-height: 1.2;
 }
@@ -175,6 +173,12 @@ function onSelect(index: string) {
   width: 100%;
   overflow-y: auto;
   border-right: none;
+  --el-menu-bg-color: var(--color-sidebar);
+  --el-menu-text-color: var(--color-sidebar-text);
+  --el-menu-hover-text-color: var(--color-on-sidebar);
+  --el-menu-active-color: var(--color-on-sidebar);
+  --el-menu-hover-bg-color: var(--color-sidebar-hover);
+  background-color: var(--color-sidebar);
 }
 
 .menu:not(.el-menu--collapse) {
@@ -188,12 +192,12 @@ function onSelect(index: string) {
 }
 
 .sidebar-inner :deep(.el-menu-item.is-active) {
-  background-color: rgba(27, 77, 255, 0.22) !important;
-  box-shadow: inset 3px 0 0 #1b4dff;
+  background-color: var(--color-sidebar-active) !important;
+  box-shadow: inset 3px 0 0 var(--color-primary);
 }
 
 .sidebar-inner :deep(.el-menu-item:hover),
 .sidebar-inner :deep(.el-sub-menu__title:hover) {
-  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-color: var(--color-sidebar-hover) !important;
 }
 </style>

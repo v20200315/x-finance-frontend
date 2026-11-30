@@ -11,6 +11,7 @@ import {
   TrendCharts,
 } from '@element-plus/icons-vue'
 import LanguageSwitcher from '../components/common/LanguageSwitcher.vue'
+import ThemeSwitcher from '../components/common/ThemeSwitcher.vue'
 import { monthValueToDate, PREVIEW_PERIOD } from '../locales'
 
 interface Metric {
@@ -130,6 +131,7 @@ async function scrollTo(id: string) {
               menuOpen ? t('landing.closeMenu') : t('landing.openMenu')
             }}</span>
           </button>
+          <ThemeSwitcher />
           <LanguageSwitcher />
           <el-button type="primary" @click="goDashboard">{{
             t('landing.signIn')
@@ -265,12 +267,12 @@ async function scrollTo(id: string) {
 
 <style scoped>
 .landing {
-  --navy: #10243f;
-  --muted: #5c6b80;
-  --line: #e6e8ee;
-  --card: #ffffff;
-  --page: #f6f7f9;
-  --accent-soft: #eef2ff;
+  --navy: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --card: var(--color-card);
+  --page: var(--color-background);
+  --accent-soft: var(--color-active);
   min-height: 100vh;
   background: var(--page);
   color: var(--navy);
@@ -297,7 +299,7 @@ async function scrollTo(id: string) {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--color-header);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
@@ -327,8 +329,8 @@ async function scrollTo(id: string) {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--navy);
-  color: #fff;
+  background: var(--color-brand-mark);
+  color: var(--color-on-brand);
   font-size: 14px;
   font-weight: 700;
 }
@@ -369,7 +371,7 @@ async function scrollTo(id: string) {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--navy);
   cursor: pointer;
 }
@@ -428,7 +430,7 @@ async function scrollTo(id: string) {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
-  box-shadow: 0 16px 40px rgba(16, 36, 63, 0.06);
+  box-shadow: var(--color-shadow);
 }
 
 .preview-head {
@@ -479,7 +481,7 @@ async function scrollTo(id: string) {
   padding: 18px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fbfcfd;
+  background: var(--color-metric);
 }
 
 .metric-label {
@@ -512,17 +514,17 @@ async function scrollTo(id: string) {
   margin-top: 10px;
   overflow: hidden;
   border-radius: 999px;
-  background: #e7ebf2;
+  background: var(--color-track);
 }
 
 .composition-assets {
   width: 74.5%;
-  background: var(--navy);
+  background: var(--color-chart-primary);
 }
 
 .composition-liabilities {
   width: 25.5%;
-  background: #8ea0b8;
+  background: var(--color-chart-secondary);
 }
 
 .composition-legend {
@@ -547,11 +549,11 @@ async function scrollTo(id: string) {
 }
 
 .swatch.assets {
-  background: var(--navy);
+  background: var(--color-chart-primary);
 }
 
 .swatch.liabilities {
-  background: #8ea0b8;
+  background: var(--color-chart-secondary);
 }
 
 .section {
@@ -581,7 +583,7 @@ async function scrollTo(id: string) {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
-  box-shadow: 0 8px 24px rgba(16, 36, 63, 0.04);
+  box-shadow: var(--color-shadow-soft);
 }
 
 .feature-icon {
@@ -619,8 +621,8 @@ async function scrollTo(id: string) {
 }
 
 .footer {
-  background: var(--navy);
-  color: #d5dce6;
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
 }
 
 .footer-inner {
@@ -633,19 +635,19 @@ async function scrollTo(id: string) {
 
 .footer-brand {
   margin: 0;
-  color: #fff;
+  color: var(--color-on-sidebar);
   font-size: 16px;
   font-weight: 600;
 }
 
 .footer-copy {
   max-width: 42ch;
-  color: #b7c2d0;
+  color: var(--color-sidebar-muted);
 }
 
 .copyright {
   margin: 0;
-  color: #b7c2d0;
+  color: var(--color-sidebar-muted);
   font-size: 13px;
   white-space: nowrap;
 }

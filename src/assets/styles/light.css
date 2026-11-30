@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --color-primary: #1b4dff;
+  --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-sidebar: #10243f;
+  --color-text-primary: #10243f;
+  --color-text-secondary: #5c6b80;
+  --color-border: #e6e8ee;
+  --color-hover: #f4f6f9;
+  --color-active: #eef2ff;
+  --color-card: #ffffff;
+  --color-shadow: 0 16px 40px rgba(16, 36, 63, 0.06);
+  --color-shadow-soft: 0 8px 24px rgba(16, 36, 63, 0.04);
+  --color-header: rgba(255, 255, 255, 0.92);
+  --color-metric: #fbfcfd;
+  --color-track: #e7ebf2;
+  --color-chart-primary: #10243f;
+  --color-chart-secondary: #8ea0b8;
+  --color-brand-mark: #10243f;
+  --color-on-brand: #ffffff;
+  --color-on-sidebar: #ffffff;
+  --color-sidebar-text: #c5d0de;
+  --color-sidebar-muted: #93a4ba;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --color-sidebar-active: rgba(27, 77, 255, 0.22);
+  --color-overlay: rgba(16, 36, 63, 0.4);
+  --color-control-border-hover: #c9d2e0;
+}
