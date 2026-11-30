@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import DashboardLayout from '../layouts/DashboardLayout.vue'
 import DashboardPage from '../pages/DashboardPage.vue'
 import IndexPage from '../pages/IndexPage.vue'
 
@@ -12,8 +13,15 @@ const router = createRouter({
     },
     {
       path: '/dashboard',
-      name: 'dashboard',
-      component: DashboardPage,
+      component: DashboardLayout,
+      children: [
+        {
+          path: '',
+          name: 'dashboard',
+          component: DashboardPage,
+          meta: { title: 'Overview' },
+        },
+      ],
     },
   ],
 })

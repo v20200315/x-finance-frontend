@@ -6,6 +6,16 @@ declare module '*.vue' {
   export default component
 }
 
-interface ImportMetaEnv {
-  readonly VITE_API_BASE_URL: string
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_API_BASE_URL: string
+  }
 }
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+  }
+}
+
+export {}
