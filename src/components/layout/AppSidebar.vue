@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import {
   Collection,
@@ -27,6 +28,7 @@ const emit = defineEmits<{
 
 const route = useRoute()
 const router = useRouter()
+const { t, locale } = useI18n()
 const menuRef = ref<MenuExpose | null>(null)
 
 const activeMenu = computed(() =>
@@ -50,13 +52,14 @@ function onSelect(index: string) {
     <router-link class="brand" to="/dashboard" @click="emit('navigate')">
       <span class="brand-mark" aria-hidden="true">X</span>
       <span v-show="!collapsed" class="brand-text">
-        <span class="brand-name">X Finance</span>
-        <span class="brand-subtitle">Financial Management</span>
+        <span class="brand-name">{{ t('app.name') }}</span>
+        <span class="brand-subtitle">{{ t('app.subtitle') }}</span>
       </span>
     </router-link>
 
     <el-menu
       ref="menuRef"
+      :key="locale"
       class="menu"
       :collapse="collapsed"
       :collapse-transition="false"
@@ -68,50 +71,50 @@ function onSelect(index: string) {
     >
       <el-menu-item index="/dashboard">
         <el-icon><Odometer /></el-icon>
-        <template #title>Overview</template>
+        <template #title>{{ t('navigation.overview') }}</template>
       </el-menu-item>
 
       <el-sub-menu index="accounting">
         <template #title>
           <el-icon><Notebook /></el-icon>
-          <span>Accounting</span>
+          <span>{{ t('navigation.accounting') }}</span>
         </template>
         <el-menu-item index="vouchers">
           <el-icon><Document /></el-icon>
-          <template #title>Vouchers</template>
+          <template #title>{{ t('navigation.vouchers') }}</template>
         </el-menu-item>
         <el-menu-item index="subjects">
           <el-icon><Collection /></el-icon>
-          <template #title>Accounting Subjects</template>
+          <template #title>{{ t('navigation.accountingSubjects') }}</template>
         </el-menu-item>
         <el-menu-item index="ledger">
           <el-icon><Memo /></el-icon>
-          <template #title>General Ledger</template>
+          <template #title>{{ t('navigation.generalLedger') }}</template>
         </el-menu-item>
         <el-menu-item index="trial-balance">
           <el-icon><DataAnalysis /></el-icon>
-          <template #title>Trial Balance</template>
+          <template #title>{{ t('navigation.trialBalance') }}</template>
         </el-menu-item>
       </el-sub-menu>
 
       <el-sub-menu index="reports">
         <template #title>
           <el-icon><DataLine /></el-icon>
-          <span>Financial Reports</span>
+          <span>{{ t('navigation.financialReports') }}</span>
         </template>
         <el-menu-item index="balance-sheet">
           <el-icon><DataAnalysis /></el-icon>
-          <template #title>Balance Sheet</template>
+          <template #title>{{ t('navigation.balanceSheet') }}</template>
         </el-menu-item>
         <el-menu-item index="income-statement">
           <el-icon><TrendCharts /></el-icon>
-          <template #title>Income Statement</template>
+          <template #title>{{ t('navigation.incomeStatement') }}</template>
         </el-menu-item>
       </el-sub-menu>
 
       <el-menu-item index="settings">
         <el-icon><Setting /></el-icon>
-        <template #title>System Settings</template>
+        <template #title>{{ t('navigation.settings') }}</template>
       </el-menu-item>
     </el-menu>
   </div>

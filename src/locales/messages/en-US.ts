@@ -1,0 +1,95 @@
+import type { MessageSchema } from './zh-CN'
+
+const enUS = {
+  common: {
+    confirm: 'Confirm',
+    cancel: 'Cancel',
+    save: 'Save',
+    edit: 'Edit',
+    delete: 'Delete',
+    search: 'Search',
+    reset: 'Reset',
+    loading: 'Loading',
+    actions: 'Actions',
+    language: 'Language',
+  },
+  app: {
+    name: 'X Finance',
+    subtitle: 'Financial Management',
+    description:
+      'A lightweight accounting platform for small and medium-sized businesses.',
+  },
+  navigation: {
+    overview: 'Overview',
+    accounting: 'Accounting',
+    vouchers: 'Vouchers',
+    accountingSubjects: 'Accounting Subjects',
+    generalLedger: 'General Ledger',
+    trialBalance: 'Trial Balance',
+    financialReports: 'Financial Reports',
+    balanceSheet: 'Balance Sheet',
+    incomeStatement: 'Income Statement',
+    settings: 'System Settings',
+  },
+  header: {
+    currentPeriod: 'Accounting period',
+    notifications: 'Notifications',
+    profile: 'Profile',
+    accountSettings: 'Account Settings',
+    signOut: 'Sign Out',
+    account: 'Account',
+    expandSidebar: 'Expand sidebar',
+    collapseSidebar: 'Collapse sidebar',
+    closeSidebar: 'Close sidebar',
+    noNotifications: 'No new notifications.',
+    notAvailable: '{action} is not available yet.',
+  },
+  landing: {
+    features: 'Features',
+    about: 'About',
+    signIn: 'Sign In',
+    getStarted: 'Get Started',
+    exploreFeatures: 'Explore Features',
+    heroEyebrow: 'Accounting for growing businesses',
+    heroTitle: 'Financial Clarity. Better Decisions.',
+    heroDescription:
+      'A modern financial management platform designed to simplify accounting, improve financial visibility, and support better business decisions.',
+    featuresIntro: 'The core of day-to-day accounting, reporting, and review.',
+    accountingTitle: 'Accounting Management',
+    accountingDescription:
+      'Manage accounting vouchers, accounting subjects, and financial records in one place.',
+    reportingTitle: 'Financial Reporting',
+    reportingDescription:
+      'Generate balance sheets, income statements, and accounting reports with clarity.',
+    insightsTitle: 'Financial Insights',
+    insightsDescription:
+      'Understand financial performance through structured data and meaningful indicators.',
+    aboutText:
+      'X Finance is designed to make enterprise accounting more accessible, structured, and transparent.',
+    copyright: '© 2026 X Finance. All rights reserved.',
+    previewTitle: 'Financial overview',
+    sampleFigures: 'sample figures',
+    sampleData: 'Sample data',
+    composition: 'Balance sheet composition',
+    assets: 'Assets',
+    liabilities: 'Liabilities',
+    totalAssets: 'Total Assets',
+    totalLiabilities: 'Total Liabilities',
+    currentRevenue: 'Current Revenue',
+    netProfit: 'Net Profit',
+    periodBalance: 'Period balance',
+    yearToDate: 'Year to date',
+    productPreview: 'Product preview',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    primaryNav: 'Primary',
+    mobileNav: 'Mobile',
+  },
+  dashboard: {
+    welcome: 'Welcome to X Finance',
+    description: 'Your financial management workspace.',
+    currentPeriod: 'Accounting period: {period}',
+  },
+} satisfies MessageSchema
+
+export default enUS

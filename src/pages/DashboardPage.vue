@@ -1,15 +1,23 @@
 <script setup lang="ts">
 import { computed, inject, type Ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { DEFAULT_PERIOD, monthValueToDate } from '../locales'
 
 const period = inject<Ref<string>>('accountingPeriod')
-const periodLabel = computed(() => period?.value ?? 'November 2026')
+const { t, d } = useI18n()
+
+const periodLabel = computed(() =>
+  d(monthValueToDate(period?.value ?? DEFAULT_PERIOD), 'yearMonth'),
+)
 </script>
 
 <template>
   <section class="welcome">
-    <h1>Welcome to X Finance</h1>
-    <p>Your financial management workspace.</p>
-    <p class="period">Accounting period: {{ periodLabel }}</p>
+    <h1>{{ t('dashboard.welcome') }}</h1>
+    <p>{{ t('dashboard.description') }}</p>
+    <p class="period">
+      {{ t('dashboard.currentPeriod', { period: periodLabel }) }}
+    </p>
   </section>
 </template>
 

@@ -1,19 +1,24 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, provide, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { RouterView, useRoute } from 'vue-router'
 import AppHeader from '../components/layout/AppHeader.vue'
 import AppSidebar from '../components/layout/AppSidebar.vue'
+import { DEFAULT_PERIOD } from '../locales'
 
 const route = useRoute()
+const { t } = useI18n()
 const collapsed = ref(false)
 const mobileOpen = ref(false)
 const isMobile = ref(false)
-const period = ref('November 2026')
+const period = ref(DEFAULT_PERIOD)
 
 provide('accountingPeriod', period)
 
 const title = computed(() =>
-  typeof route.meta.title === 'string' ? route.meta.title : 'Overview',
+  typeof route.meta.titleKey === 'string'
+    ? t(route.meta.titleKey)
+    : t('navigation.overview'),
 )
 
 const sidebarCollapsed = computed(() =>
@@ -53,7 +58,7 @@ onUnmounted(() => {
       v-if="isMobile && mobileOpen"
       class="backdrop"
       type="button"
-      aria-label="Close sidebar"
+      :aria-label="t('header.closeSidebar')"
       @click="closeMobileSidebar"
     />
 
@@ -86,6 +91,7 @@ onUnmounted(() => {
 
 <style scoped>
 .shell {
+  --dashboard-header-height: 64px;
   display: flex;
   min-height: 100vh;
   background: var(--color-bg);
@@ -122,14 +128,20 @@ onUnmounted(() => {
   display: none;
 }
 
+@media (max-width: 480px) {
+  .shell {
+    --dashboard-header-height: 108px;
+  }
+}
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
     z-index: 40;
-    top: 64px;
+    top: var(--dashboard-header-height);
     left: 0;
     width: 240px;
-    height: calc(100vh - 64px);
+    height: calc(100vh - var(--dashboard-header-height));
     transform: translateX(-100%);
     transition: transform 0.2s ease;
   }
@@ -142,7 +154,7 @@ onUnmounted(() => {
     position: fixed;
     z-index: 30;
     display: block;
-    inset: 64px 0 0;
+    inset: var(--dashboard-header-height) 0 0;
     border: 0;
     background: rgba(16, 36, 63, 0.4);
     cursor: pointer;

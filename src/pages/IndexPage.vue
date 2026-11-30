@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import { nextTick, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import {
   Close,
@@ -9,46 +10,63 @@ import {
   Menu as MenuIcon,
   TrendCharts,
 } from '@element-plus/icons-vue'
+import LanguageSwitcher from '../components/common/LanguageSwitcher.vue'
+import { monthValueToDate, PREVIEW_PERIOD } from '../locales'
 
 interface Metric {
-  label: string
-  value: string
-  note: string
+  labelKey: string
+  value: number
+  noteKey: string
 }
 
 interface Feature {
-  title: string
-  description: string
+  titleKey: string
+  descriptionKey: string
   icon: Component
 }
 
 const router = useRouter()
+const { t, n, d } = useI18n()
 const menuOpen = ref(false)
+const previewDate = monthValueToDate(PREVIEW_PERIOD)
 
 const metrics: Metric[] = [
-  { label: 'Total Assets', value: '¥12,486,200', note: 'Period balance' },
-  { label: 'Total Liabilities', value: '¥4,273,800', note: 'Period balance' },
-  { label: 'Current Revenue', value: '¥2,845,600', note: 'Year to date' },
-  { label: 'Net Profit', value: '¥618,400', note: 'Year to date' },
+  {
+    labelKey: 'landing.totalAssets',
+    value: 12486200,
+    noteKey: 'landing.periodBalance',
+  },
+  {
+    labelKey: 'landing.totalLiabilities',
+    value: 4273800,
+    noteKey: 'landing.periodBalance',
+  },
+  {
+    labelKey: 'landing.currentRevenue',
+    value: 2845600,
+    noteKey: 'landing.yearToDate',
+  },
+  {
+    labelKey: 'landing.netProfit',
+    value: 618400,
+    noteKey: 'landing.yearToDate',
+  },
 ]
 
 const features: Feature[] = [
   {
-    title: 'Accounting Management',
-    description:
-      'Manage accounting vouchers, accounting subjects, and financial records in one place.',
+    titleKey: 'landing.accountingTitle',
+    descriptionKey: 'landing.accountingDescription',
     icon: Document,
   },
   {
-    title: 'Financial Reporting',
-    description:
-      'Generate balance sheets, income statements, and accounting reports with clarity.',
+    titleKey: 'landing.reportingTitle',
+    descriptionKey: 'landing.reportingDescription',
     icon: DataAnalysis,
   },
   {
-    title: 'Financial Insights',
-    description:
-      'Understand financial performance through structured data and meaningful indicators.',
+    titleKey: 'landing.insightsTitle',
+    descriptionKey: 'landing.insightsDescription',
     icon: TrendCharts,
   },
 ]
@@ -84,12 +102,16 @@ async function scrollTo(id: string) {
       <div class="container header-bar">
         <a class="brand" href="#top" @click.prevent="scrollTo('top')">
           <span class="brand-mark" aria-hidden="true">X</span>
-          <span>X Finance</span>
+          <span>{{ t('app.name') }}</span>
         </a>
 
-        <nav class="nav" aria-label="Primary">
-          <a href="#features" @click.prevent="scrollTo('features')">Features</a>
-          <a href="#about" @click.prevent="scrollTo('about')">About</a>
+        <nav class="nav" :aria-label="t('landing.primaryNav')">
+          <a href="#features" @click.prevent="scrollTo('features')">{{
+            t('landing.features')
+          }}</a>
+          <a href="#about" @click.prevent="scrollTo('about')">{{
+            t('landing.about')
+          }}</a>
         </nav>
 
         <div class="header-actions">
@@ -105,10 +127,13 @@ async function scrollTo(id: string) {
               <MenuIcon v-else />
             </el-icon>
             <span class="sr-only">{{
-              menuOpen ? 'Close menu' : 'Open menu'
+              menuOpen ? t('landing.closeMenu') : t('landing.openMenu')
             }}</span>
           </button>
-          <el-button type="primary" @click="goDashboard">Sign In</el-button>
+          <LanguageSwitcher />
+          <el-button type="primary" @click="goDashboard">{{
+            t('landing.signIn')
+          }}</el-button>
         </div>
       </div>
 
@@ -116,62 +141,78 @@ async function scrollTo(id: string) {
         id="mobile-nav"
         class="mobile-nav"
         :class="{ 'is-open': menuOpen }"
-        aria-label="Mobile"
+        :aria-label="t('landing.mobileNav')"
       >
-        <a href="#features" @click.prevent="scrollTo('features')">Features</a>
-        <a href="#about" @click.prevent="scrollTo('about')">About</a>
+        <a href="#features" @click.prevent="scrollTo('features')">{{
+          t('landing.features')
+        }}</a>
+        <a href="#about" @click.prevent="scrollTo('about')">{{
+          t('landing.about')
+        }}</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero">
         <div class="container hero-copy">
-          <p class="eyebrow">Accounting for growing businesses</p>
-          <h1>Financial Clarity. Better Decisions.</h1>
-          <p class="lede">
-            A modern financial management platform designed to simplify
-            accounting, improve financial visibility, and support better
-            business decisions.
-          </p>
+          <p class="eyebrow">{{ t('landing.heroEyebrow') }}</p>
+          <h1>{{ t('landing.heroTitle') }}</h1>
+          <p class="lede">{{ t('landing.heroDescription') }}</p>
           <div class="hero-actions">
             <el-button type="primary" size="large" @click="goDashboard">
-              Get Started
+              {{ t('landing.getStarted') }}
             </el-button>
             <el-button size="large" @click="scrollTo('features')">
-              Explore Features
+              {{ t('landing.exploreFeatures') }}
             </el-button>
           </div>
         </div>
       </section>
 
-      <section class="preview-section" aria-label="Product preview">
+      <section
+        class="preview-section"
+        :aria-label="t('landing.productPreview')"
+      >
         <div class="container">
           <article class="preview">
             <header class="preview-head">
               <div>
-                <h2>Financial overview</h2>
-                <p>March 2026 · sample figures</p>
+                <h2>{{ t('landing.previewTitle') }}</h2>
+                <p>
+                  {{ d(previewDate, 'yearMonth') }} ·
+                  {{ t('landing.sampleFigures') }}
+                </p>
               </div>
-              <span class="sample-tag">Sample data</span>
+              <span class="sample-tag">{{ t('landing.sampleData') }}</span>
             </header>
 
             <div class="metrics">
-              <div v-for="metric in metrics" :key="metric.label" class="metric">
-                <p class="metric-label">{{ metric.label }}</p>
-                <p class="metric-value">{{ metric.value }}</p>
-                <p class="metric-note">{{ metric.note }}</p>
+              <div
+                v-for="metric in metrics"
+                :key="metric.labelKey"
+                class="metric"
+              >
+                <p class="metric-label">{{ t(metric.labelKey) }}</p>
+                <p class="metric-value">{{ n(metric.value, 'currency') }}</p>
+                <p class="metric-note">{{ t(metric.noteKey) }}</p>
               </div>
             </div>
 
             <div class="composition">
-              <p class="composition-label">Balance sheet composition</p>
+              <p class="composition-label">{{ t('landing.composition') }}</p>
               <div class="composition-track" aria-hidden="true">
                 <span class="composition-assets" />
                 <span class="composition-liabilities" />
               </div>
               <div class="composition-legend">
-                <span><i class="swatch assets" /> Assets 74.5%</span>
-                <span><i class="swatch liabilities" /> Liabilities 25.5%</span>
+                <span
+                  ><i class="swatch assets" /> {{ t('landing.assets') }}
+                  {{ n(0.745, 'percent') }}</span
+                >
+                <span
+                  ><i class="swatch liabilities" />
+                  {{ t('landing.liabilities') }} {{ n(0.255, 'percent') }}</span
+                >
               </div>
             </div>
           </article>
@@ -181,13 +222,13 @@ async function scrollTo(id: string) {
       <section id="features" class="section">
         <div class="container">
           <div class="section-heading">
-            <h2>Features</h2>
-            <p>The core of day-to-day accounting, reporting, and review.</p>
+            <h2>{{ t('landing.features') }}</h2>
+            <p>{{ t('landing.featuresIntro') }}</p>
           </div>
           <div class="feature-grid">
             <article
               v-for="feature in features"
-              :key="feature.title"
+              :key="feature.titleKey"
               class="feature-card"
             >
               <span class="feature-icon">
@@ -195,8 +236,8 @@ async function scrollTo(id: string) {
                   <component :is="feature.icon" />
                 </el-icon>
               </span>
-              <h3>{{ feature.title }}</h3>
-              <p>{{ feature.description }}</p>
+              <h3>{{ t(feature.titleKey) }}</h3>
+              <p>{{ t(feature.descriptionKey) }}</p>
             </article>
           </div>
         </div>
@@ -204,11 +245,8 @@ async function scrollTo(id: string) {
 
       <section id="about" class="section about">
         <div class="container about-panel">
-          <h2>About</h2>
-          <p>
-            X Finance is designed to make enterprise accounting more accessible,
-            structured, and transparent.
-          </p>
+          <h2>{{ t('landing.about') }}</h2>
+          <p>{{ t('landing.aboutText') }}</p>
         </div>
       </section>
     </main>
@@ -216,13 +254,10 @@ async function scrollTo(id: string) {
     <footer class="footer">
       <div class="container footer-inner">
         <div>
-          <p class="footer-brand">X Finance</p>
-          <p class="footer-copy">
-            A lightweight accounting platform for small and medium-sized
-            businesses.
-          </p>
+          <p class="footer-brand">{{ t('app.name') }}</p>
+          <p class="footer-copy">{{ t('app.description') }}</p>
         </div>
-        <p class="copyright">© 2026 X Finance. All rights reserved.</p>
+        <p class="copyright">{{ t('landing.copyright') }}</p>
       </div>
     </footer>
   </div>

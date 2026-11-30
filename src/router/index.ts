@@ -19,7 +19,7 @@ const router = createRouter({
           path: '',
           name: 'dashboard',
           component: DashboardPage,
-          meta: { title: 'Overview' },
+          meta: { titleKey: 'navigation.overview' },
         },
       ],
     },
