@@ -4,8 +4,10 @@ import { ElMessage } from 'element-plus'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '../../stores/auth'
+import { useUserStore } from '../../stores/user'
 
 const auth = useAuthStore()
+const user = useUserStore()
 const { t } = useI18n()
 
 const displayName = computed(
@@ -27,6 +29,7 @@ const initials = computed(() => {
 async function onCommand(command: string | number | Record<string, unknown>) {
   const key = String(command)
   if (key === 'sign-out') {
+    user.clearProfile()
     await auth.logout()
     return
   }

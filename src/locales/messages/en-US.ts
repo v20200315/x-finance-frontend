@@ -109,6 +109,20 @@ const enUS = {
     welcome: 'Welcome to X Finance',
     description: 'Your financial management workspace.',
     currentPeriod: 'Accounting period: {period}',
+    backendProfile: 'Backend User Profile',
+    userId: 'User ID',
+    username: 'Username',
+    email: 'Email',
+    issuer: 'Token Issuer',
+    unavailable: 'Not available',
+    retry: 'Retry',
+    userErrors: {
+      unauthorized: 'Your authentication session is no longer valid.',
+      forbidden: 'You do not have permission to access this user profile.',
+      network:
+        'The backend service cannot be reached. Make sure it is running.',
+      unknown: 'The user profile could not be loaded. Please try again.',
+    },
   },
 } satisfies MessageSchema
 

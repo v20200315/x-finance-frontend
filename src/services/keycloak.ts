@@ -31,4 +31,13 @@ export function getKeycloakAccessToken(): string | undefined {
   return keycloak.token
 }
 
+export async function getValidAccessToken(
+  minValidity = 30,
+): Promise<string | undefined> {
+  if (!keycloak.authenticated) return undefined
+
+  await keycloak.updateToken(minValidity)
+  return getKeycloakAccessToken()
+}
+
 export default keycloak

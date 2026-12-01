@@ -102,6 +102,19 @@ const zhCN = {
     welcome: '欢迎使用 X Finance',
     description: '你的财务管理工作区。',
     currentPeriod: '会计期间：{period}',
+    backendProfile: '后端用户信息',
+    userId: '用户 ID',
+    username: '用户名',
+    email: '电子邮箱',
+    issuer: '令牌签发方',
+    unavailable: '暂无信息',
+    retry: '重试',
+    userErrors: {
+      unauthorized: '身份验证已失效，请重新登录。',
+      forbidden: '你没有权限访问此用户信息。',
+      network: '无法连接后端服务，请确认服务正在运行。',
+      unknown: '加载用户信息失败，请稍后重试。',
+    },
   },
 }
 
