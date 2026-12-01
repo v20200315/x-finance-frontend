@@ -19,6 +19,20 @@ const enUS = {
     description:
       'A lightweight accounting platform for small and medium-sized businesses.',
   },
+  auth: {
+    login: 'Sign In',
+    logout: 'Sign Out',
+    loginRequired: 'Please sign in to access this page.',
+    authenticationInitializing: 'Initializing authentication…',
+    authenticationFailed: 'Authentication failed. Please try again.',
+    sessionExpired: 'Your session has expired. Please sign in again.',
+  },
+  userProfile: {
+    profile: 'Profile',
+    accountSettings: 'Account Settings',
+    signOut: 'Sign Out',
+    unknownUser: 'Unknown User',
+  },
   navigation: {
     overview: 'Overview',
     accounting: 'Accounting',

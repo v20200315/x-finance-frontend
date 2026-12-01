@@ -8,18 +8,25 @@ import App from './App.vue'
 import './assets/styles/index.css'
 import { i18n } from './locales'
 import router from './router'
+import { useAuthStore } from './stores/auth'
 import { useThemeStore } from './stores/theme'
 
-const app = createApp(App)
+async function bootstrap() {
+  const app = createApp(App)
 
-for (const [name, component] of Object.entries(ElementPlusIconsVue)) {
-  app.component(name, component as Component)
+  for (const [name, component] of Object.entries(ElementPlusIconsVue)) {
+    app.component(name, component as Component)
+  }
+
+  const pinia = createPinia()
+  app.use(pinia)
+  useThemeStore(pinia)
+  await useAuthStore(pinia).initialize()
+
+  app.use(router)
+  app.use(i18n)
+  app.use(ElementPlus)
+  app.mount('#app')
 }
 
-const pinia = createPinia()
-app.use(pinia)
-useThemeStore(pinia)
-app.use(router)
-app.use(i18n)
-app.use(ElementPlus)
-app.mount('#app')
+void bootstrap()

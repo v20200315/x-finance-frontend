@@ -16,6 +16,20 @@ const zhCN = {
     subtitle: '财务管理',
     description: '面向中小企业的轻量级会计核算平台。',
   },
+  auth: {
+    login: '登录',
+    logout: '退出登录',
+    loginRequired: '请先登录以访问此页面。',
+    authenticationInitializing: '正在初始化身份验证…',
+    authenticationFailed: '身份验证失败，请重试。',
+    sessionExpired: '会话已过期，请重新登录。',
+  },
+  userProfile: {
+    profile: '个人资料',
+    accountSettings: '账户设置',
+    signOut: '退出登录',
+    unknownUser: '未知用户',
+  },
   navigation: {
     overview: '总览',
     accounting: '会计核算',

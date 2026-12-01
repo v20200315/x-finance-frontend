@@ -13,6 +13,7 @@ import {
 import LanguageSwitcher from '../components/common/LanguageSwitcher.vue'
 import ThemeSwitcher from '../components/common/ThemeSwitcher.vue'
 import { monthValueToDate, PREVIEW_PERIOD } from '../locales'
+import { useAuthStore } from '../stores/auth'
 
 interface Metric {
   labelKey: string
@@ -27,6 +28,7 @@ interface Feature {
 }
 
 const router = useRouter()
+const auth = useAuthStore()
 const { t, n, d } = useI18n()
 const menuOpen = ref(false)
 const previewDate = monthValueToDate(PREVIEW_PERIOD)
@@ -72,9 +74,14 @@ const features: Feature[] = [
   },
 ]
 
-function goDashboard() {
+async function enterApplication() {
   menuOpen.value = false
-  void router.push('/dashboard')
+  if (auth.authenticated) {
+    await router.push('/dashboard')
+    return
+  }
+
+  await auth.login()
 }
 
 async function scrollTo(id: string) {
@@ -133,8 +140,8 @@ async function scrollTo(id: string) {
           </button>
           <ThemeSwitcher />
           <LanguageSwitcher />
-          <el-button type="primary" @click="goDashboard">{{
-            t('landing.signIn')
+          <el-button type="primary" @click="enterApplication">{{
+            auth.authenticated ? t('navigation.overview') : t('auth.login')
           }}</el-button>
         </div>
       </div>
@@ -161,8 +168,12 @@ async function scrollTo(id: string) {
           <h1>{{ t('landing.heroTitle') }}</h1>
           <p class="lede">{{ t('landing.heroDescription') }}</p>
           <div class="hero-actions">
-            <el-button type="primary" size="large" @click="goDashboard">
-              {{ t('landing.getStarted') }}
+            <el-button type="primary" size="large" @click="enterApplication">
+              {{
+                auth.authenticated
+                  ? t('navigation.overview')
+                  : t('landing.getStarted')
+              }}
             </el-button>
             <el-button size="large" @click="scrollTo('features')">
               {{ t('landing.exploreFeatures') }}

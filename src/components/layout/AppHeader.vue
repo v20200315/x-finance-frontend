@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import {
-  ArrowDown,
-  Bell,
-  Expand,
-  Fold,
-  UserFilled,
-} from '@element-plus/icons-vue'
+import { Bell, Expand, Fold } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import LanguageSwitcher from '../common/LanguageSwitcher.vue'
 import ThemeSwitcher from '../common/ThemeSwitcher.vue'
+import UserProfile from '../common/UserProfile.vue'
 import { ACCOUNTING_PERIODS, monthValueToDate } from '../../locales'
 
 defineProps<{
@@ -30,19 +25,6 @@ function periodLabel(value: string) {
 
 function onNotifications() {
   ElMessage.info(t('header.noNotifications'))
-}
-
-function onUserCommand(command: string | number | Record<string, unknown>) {
-  const key = String(command)
-  const label =
-    key === 'profile'
-      ? t('header.profile')
-      : key === 'settings'
-        ? t('header.accountSettings')
-        : key === 'sign-out'
-          ? t('header.signOut')
-          : t('common.actions')
-  ElMessage.info(t('header.notAvailable', { action: label }))
 }
 </script>
 
@@ -93,30 +75,7 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
         <el-icon :size="18"><Bell /></el-icon>
       </button>
 
-      <el-dropdown trigger="click" @command="onUserCommand">
-        <button
-          class="user-trigger"
-          type="button"
-          :aria-label="t('header.account')"
-        >
-          <el-avatar :size="32" :icon="UserFilled" />
-          <span class="user-label">{{ t('header.account') }}</span>
-          <el-icon class="user-caret"><ArrowDown /></el-icon>
-        </button>
-        <template #dropdown>
-          <el-dropdown-menu>
-            <el-dropdown-item command="profile">{{
-              t('header.profile')
-            }}</el-dropdown-item>
-            <el-dropdown-item command="settings">{{
-              t('header.accountSettings')
-            }}</el-dropdown-item>
-            <el-dropdown-item command="sign-out" divided>{{
-              t('header.signOut')
-            }}</el-dropdown-item>
-          </el-dropdown-menu>
-        </template>
-      </el-dropdown>
+      <UserProfile />
     </div>
   </header>
 </template>
@@ -186,32 +145,6 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
   flex: 0 1 180px;
 }
 
-.user-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 8px 0 4px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-text-primary);
-  cursor: pointer;
-}
-
-.user-trigger:hover {
-  background: var(--color-hover);
-}
-
-.user-label {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.user-caret {
-  color: var(--color-text-secondary);
-}
-
 @media (max-width: 768px) {
   .header {
     gap: 8px;
@@ -221,11 +154,6 @@ function onUserCommand(command: string | number | Record<string, unknown>) {
   .header-start,
   .header-end {
     gap: 6px;
-  }
-
-  .user-label,
-  .user-caret {
-    display: none;
   }
 
   .period-select {
